@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="sr-Latn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ibrima's plan sadnje u bašti</title>
+<style>
+:root {
+  --green: #2f7d3b; --dark: #1d4d26; --light: #eef6ec; --sow: #4caf50; --harv: #f59e0b;
+  --spring: #7cc576; --summer: #f4c542; --autumn: #d9822b; --winter: #6fa8dc;
+}
+* { box-sizing: border-box; }
+body { margin: 0; font-family: system-ui, "Segoe UI", Roboto, sans-serif; color: #26332a; background: #fafdf8; line-height: 1.55; }
+header.site { background: var(--dark); color: #fff; position: sticky; top: 0; z-index: 10; box-shadow: 0 2px 8px rgba(0,0,0,.25); }
+header.site .inner { max-width: 1100px; margin: auto; display: flex; flex-wrap: nowrap; align-items: center; justify-content: space-between; padding: 0 20px; position: relative; gap: 16px; }
+.logo { font-size: 1.3rem; font-weight: 700; padding: 14px 0; color: #fff; text-decoration: none; line-height: 1.25; }
+.burger { background: none; border: 0; cursor: pointer; padding: 10px; margin-left: auto; flex: none; display: flex; flex-direction: column; gap: 5px; border-radius: 8px; }
+.burger:hover { background: rgba(255,255,255,.12); }
+.burger span { display: block; width: 26px; height: 3px; background: #fff; border-radius: 2px; transition: transform .2s, opacity .2s; }
+.burger.open span:nth-child(1) { transform: translateY(8px) rotate(45deg); }
+.burger.open span:nth-child(2) { opacity: 0; }
+.burger.open span:nth-child(3) { transform: translateY(-8px) rotate(-45deg); }
+nav { display: none; position: absolute; top: 100%; right: 20px; min-width: 200px; background: var(--dark); border-radius: 0 0 12px 12px; box-shadow: 0 8px 20px rgba(0,0,0,.35); overflow: hidden; }
+nav.open { display: block; }
+nav a { color: #dcefd9; text-decoration: none; padding: 14px 20px; display: block; font-weight: 500; border-left: 4px solid transparent; }
+nav a:hover { background: rgba(255,255,255,.1); }
+nav a.active { color: #fff; border-left-color: #8fd47f; background: rgba(255,255,255,.08); }
+main { max-width: 1100px; margin: auto; padding: 30px 20px 50px; }
+.hero { background: linear-gradient(135deg, #2f7d3b, #8fd47f); color: #fff; border-radius: 16px; padding: 60px 30px; text-align: center; margin-bottom: 36px; }
+.hero h1 { margin: 0 0 10px; font-size: 2.6rem; }
+.hero p { max-width: 640px; margin: 0 auto 22px; font-size: 1.1rem; }
+.btn { display: inline-block; background: #fff; color: var(--dark); padding: 10px 22px; border-radius: 30px; text-decoration: none; font-weight: 600; }
+.btn:hover { background: #e4f3df; }
+h1.page { margin-top: 0; }
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 20px; }
+.card { border-radius: 14px; padding: 24px; color: #1b2a1d; text-decoration: none; box-shadow: 0 3px 10px rgba(0,0,0,.12); transition: transform .15s; }
+.card:hover { transform: translateY(-4px); }
+.card .em { font-size: 2.4rem; }
+.card h3 { margin: 6px 0; }
+.card p { margin: 0; font-size: .95rem; }
+.spring { background: var(--spring); } .summer { background: var(--summer); }
+.autumn { background: var(--autumn); } .winter { background: var(--winter); }
+.tips { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px; margin-top: 36px; }
+.tip { background: var(--light); border-left: 5px solid var(--green); padding: 16px 20px; border-radius: 8px; }
+.tip h3 { margin: 0 0 6px; color: var(--dark); }
+.banner { border-radius: 14px; padding: 26px; margin-bottom: 26px; color: #1b2a1d; }
+.banner h1 { margin: 0 0 6px; }
+.banner p { margin: 0; }
+.veg-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 18px; }
+.veg { background: #fff; border: 1px solid #dbe8d8; border-radius: 12px; padding: 18px; box-shadow: 0 2px 6px rgba(0,0,0,.05); }
+.veg h3 { margin: 0 0 8px; }
+.veg dl { margin: 0; display: grid; grid-template-columns: auto 1fr; gap: 4px 10px; font-size: .93rem; }
+.veg dt { font-weight: 600; color: var(--dark); }
+.veg dd { margin: 0; }
+.veg .note { margin: 10px 0 0; font-size: .88rem; color: #55655a; }
+.chip { display: inline-block; border-radius: 20px; padding: 1px 9px; font-size: .78rem; margin: 1px 2px 1px 0; }
+.chip.sow { background: #d8f0d4; color: #1d5a24; }
+.chip.harv { background: #fde8bd; color: #8a5300; }
+.legend { display: flex; flex-wrap: wrap; gap: 18px; margin: 14px 0 20px; font-size: .92rem; }
+.legend span::before { content: ""; display: inline-block; width: 16px; height: 16px; border-radius: 4px; vertical-align: -3px; margin-right: 6px; }
+.legend .l-sow::before { background: var(--sow); } .legend .l-harv::before { background: var(--harv); }
+.legend .l-both::before { background: linear-gradient(135deg, var(--sow) 50%, var(--harv) 50%); }
+.table-wrap { overflow-x: auto; border-radius: 12px; border: 1px solid #dbe8d8; background: #fff; }
+table.cal { border-collapse: collapse; width: 100%; min-width: 820px; font-size: .88rem; }
+table.cal th, table.cal td { padding: 6px 4px; text-align: center; border: 1px solid #e8f0e6; }
+table.cal th.name, table.cal td.name { text-align: left; padding-left: 12px; white-space: nowrap; font-weight: 500; position: sticky; left: 0; background: #fff; }
+table.cal thead th { color: #1b2a1d; }
+table.cal thead th.spring { background: var(--spring); } table.cal thead th.summer { background: var(--summer); }
+table.cal thead th.autumn { background: var(--autumn); } table.cal thead th.winter { background: var(--winter); }
+td.s { background: var(--sow); } td.h { background: var(--harv); }
+td.b { background: linear-gradient(135deg, var(--sow) 50%, var(--harv) 50%); }
+.summary { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 16px; margin-bottom: 28px; }
+.summary .box { border-radius: 12px; padding: 16px 18px; color: #1b2a1d; }
+.summary h3 { margin: 0 0 6px; }
+.summary p { margin: 0; font-size: .9rem; }
+footer { text-align: center; padding: 24px; color: #5d6d61; font-size: .9rem; background: var(--light); }
+.hint { font-size: .9rem; color: #55655a; }
+</style>
+</head>
+<body>
+<header class="site" id="site-header"></header>
+<main id="content"></main>
+<footer id="site-footer"></footer>
+
+<script>
+const SITE_NAME = "Ibrima's plan sadnje u bašti";
+const MONTHS = ["Jan", "Feb", "Mar", "Apr", "Maj", "Jun", "Jul", "Avg", "Sep", "Okt", "Nov", "Dec"];
+
+const SEASONS = {
+  spring: { name: "Proleće", emoji: "🌱", months: [3, 4, 5], css: "spring", intro: "Bašta se budi. Sejte kulture hladnijeg perioda napolju, a one koje vole toplotu započnite u zatvorenom." },
+  summer: { name: "Leto", emoji: "☀️", months: [6, 7, 8], css: "summer", intro: "Vrhunac sezone rasta. Sejte brze kulture, rasađujte osetljivo povrće i pripremite se za jesen." },
+  autumn: { name: "Jesen", emoji: "🍂", months: [9, 10, 11], css: "autumn", intro: "Sejte otporne kulture za prezimljavanje i sadite beli i crni luk za narednu godinu." },
+  winter: { name: "Zima", emoji: "❄️", months: [12, 1, 2], css: "winter", intro: "Uglavnom vreme za planiranje. Kulture duge vegetacije započnite u zatvorenom, a sadite beli luk i bob." }
+};
+
+const VEGETABLES = [
+  { name: "Grašak", emoji: "🫛", sow: [2, 3, 4, 5, 6], harvest: [6, 7, 8, 9], note: "Seje se direktno napolju; obezbedite oslonac. Rane setve mogu početi u februaru." },
+  { name: "Bob", emoji: "🫘", sow: [2, 3, 4, 10, 11], harvest: [5, 6, 7], note: "Otporan na hladnoću. Jesenje setve prezimljavaju za ranu berbu." },
+  { name: "Pasulj (puzavac / mahune)", emoji: "🫘", sow: [5, 6, 7], harvest: [7, 8, 9, 10], note: "Osetljiv na mraz. Sejte napolju tek posle poslednjeg mraza." },
+  { name: "Šargarepa", emoji: "🥕", sow: [3, 4, 5, 6, 7], harvest: [6, 7, 8, 9, 10, 11], note: "Sejte u rastresito zemljište bez kamenja; proredite klijance." },
+  { name: "Cvekla", emoji: "🟣", sow: [4, 5, 6, 7], harvest: [7, 8, 9, 10], note: "Potopite seme preko noći za brže nicanje." },
+  { name: "Rotkvice", emoji: "🌶️", sow: [3, 4, 5, 6, 7, 8, 9], harvest: [4, 5, 6, 7, 8, 9, 10], note: "Spremne za 4–6 nedelja; sejte na svake dve nedelje." },
+  { name: "Krompir", emoji: "🥔", sow: [3, 4, 5], harvest: [6, 7, 8, 9], note: "Sadite proklijale krtole; zagrnite izdanke zemljom zbog zaštite od mraza." },
+  { name: "Salata", emoji: "🥬", sow: [3, 4, 5, 6, 7, 8, 9], harvest: [5, 6, 7, 8, 9, 10, 11], note: "Sejte u manjim serijama. Zasenite usred leta da ne bi precvetala." },
+  { name: "Spanać", emoji: "🍃", sow: [3, 4, 8, 9, 10], harvest: [5, 6, 10, 11, 12, 1], note: "Voli hladnije vreme; u letnjim vrućinama ide u cvet." },
+  { name: "Kelj", emoji: "🥬", sow: [4, 5, 6], harvest: [9, 10, 11, 12, 1, 2], note: "Veoma otporan; ukus se poboljšava posle mraza." },
+  { name: "Kupus", emoji: "🥬", sow: [3, 4, 5, 6, 7], harvest: [7, 8, 9, 10, 11, 12], note: "Počnite u posudama, rasadite posle 5–6 nedelja." },
+  { name: "Brokoli", emoji: "🥦", sow: [3, 4, 5, 6], harvest: [6, 7, 8, 9, 10], note: "Treba mu čvrsto, plodno zemljište i ravnomerno zalivanje." },
+  { name: "Karfiol", emoji: "🥦", sow: [3, 4, 5], harvest: [7, 8, 9, 10, 11], note: "Osetljiv na sušu i vrućinu." },
+  { name: "Paradajz", emoji: "🍅", sow: [2, 3, 4, 5], harvest: [7, 8, 9, 10], note: "Sejte u zatvorenom od februara do aprila; rasadite posle poslednjeg mraza u maju." },
+  { name: "Paprike i čili", emoji: "🫑", sow: [1, 2, 3], harvest: [7, 8, 9, 10], note: "Potrebna im je duga sezona: počnite rano u toplom prostoru." },
+  { name: "Krastavac", emoji: "🥒", sow: [4, 5, 6], harvest: [7, 8, 9], note: "Sejte u zatvorenom u aprilu, a napolju od kraja maja." },
+  { name: "Tikvice", emoji: "🥒", sow: [4, 5, 6], harvest: [7, 8, 9, 10], note: "Osetljive na mraz, veoma rodne. Beru se često." },
+  { name: "Bundeva i tikva", emoji: "🎃", sow: [4, 5, 6], harvest: [9, 10], note: "Rasađuju se posle mraza; trebaju im prostor i obilno đubrenje." },
+  { name: "Kukuruz šećerac", emoji: "🌽", sow: [4, 5, 6], harvest: [8, 9, 10], note: "Sadite u blokovima (ne u redovima) radi dobrog oprašivanja." },
+  { name: "Crni luk", emoji: "🧅", sow: [1, 2, 3, 4, 9, 10], harvest: [7, 8, 9], note: "Seme u januaru–februaru u zatvorenom, arpadžik u proleće ili za prezimljavanje na jesen." },
+  { name: "Beli luk", emoji: "🧄", sow: [10, 11, 12, 1, 2], harvest: [6, 7, 8], note: "Sadite čenove na jesen za najkrupnije glavice; potreban mu je hladan period." },
+  { name: "Praziluk", emoji: "🌿", sow: [2, 3, 4, 5], harvest: [9, 10, 11, 12, 1, 2, 3], note: "Sejte u lejici ili posudama i rasadite u leto." },
+  { name: "Celer (korenasti)", emoji: "🟤", sow: [2, 3], harvest: [10, 11, 12], note: "Sporo raste; započnite u zatvorenom u februaru." },
+  { name: "Repa", emoji: "⚪", sow: [3, 4, 7, 8, 9], harvest: [5, 6, 10, 11, 12], note: "Brza kultura za proleće i jesen." },
+  { name: "Pastrnjak", emoji: "🥕", sow: [3, 4, 5], harvest: [10, 11, 12, 1, 2], note: "Koristite sveže seme; sporo klija." },
+  { name: "Blitva", emoji: "🌱", sow: [4, 5, 6, 7], harvest: [6, 7, 8, 9, 10, 11], note: "Otporna i rodna. Beru se spoljašnji listovi." },
+  { name: "Zimska salata i matovilac", emoji: "🥗", sow: [8, 9, 10], harvest: [10, 11, 12, 1, 2, 3], note: "Matovilac i zimska salata podnose hladnoću; zaštitite ih agrotekstilom." }
+];
+
+function inSeason(list, season) { return list.filter(m => season.months.includes(m)); }
+function monthNames(list, order) {
+  const sorted = order ? order.filter(m => list.includes(m)) : [...list].sort((a, b) => a - b);
+  return sorted.map(m => MONTHS[m - 1]);
+}
+
+const PAGES = [
+  ["home", "Početna"], ["spring", "🌱 Proleće"], ["summer", "☀️ Leto"],
+  ["autumn", "🍂 Jesen"], ["winter", "❄️ Zima"], ["calendar", "📅 Kalendar"]
+];
+
+function buildShell() {
+  document.getElementById("site-header").innerHTML =
+    `<div class="inner"><a class="logo" href="#home">🥕 ${SITE_NAME}</a>` +
+    `<button class="burger" id="burger" aria-label="Meni" aria-expanded="false" aria-controls="menu"><span></span><span></span><span></span></button>` +
+    `<nav id="menu">` + PAGES.map(p => `<a href="#${p[0]}" data-page="${p[0]}">${p[1]}</a>`).join("") + `</nav></div>`;
+  const burger = document.getElementById("burger"), menu = document.getElementById("menu");
+  window.setMenuOpen = open => { menu.classList.toggle("open", open); burger.classList.toggle("open", open); burger.setAttribute("aria-expanded", open); };
+  burger.addEventListener("click", e => { e.stopPropagation(); setMenuOpen(!menu.classList.contains("open")); });
+  document.addEventListener("click", e => { if (!menu.contains(e.target)) setMenuOpen(false); });
+  document.addEventListener("keydown", e => { if (e.key === "Escape") setMenuOpen(false); });
+  document.getElementById("site-footer").textContent = "© " + SITE_NAME + " – datumi su orijentacioni za umerenu klimu; prilagodite ih lokalnim datumima mraza.";
+}
+
+function renderHome() {
+  return `<section class="hero">
+    <h1>🥕 Gajite sopstveno povrće</h1>
+    <p>Saznajte šta da sejete i sadite u svakom godišnjem dobu i pogledajte celu baštensku godinu na jednom mestu.</p>
+    <a class="btn" href="#calendar">Pogledaj kalendar</a>
+  </section>
+  <h2>Izaberite godišnje doba</h2>
+  <div class="cards">
+    <a class="card spring" href="#spring"><div class="em">🌱</div><h3>Proleće</h3><p>mart – maj<br>Grašak, šargarepa, krompir, salata…</p></a>
+    <a class="card summer" href="#summer"><div class="em">☀️</div><h3>Leto</h3><p>jun – avgust<br>Pasulj, cvekla, kelj, blitva…</p></a>
+    <a class="card autumn" href="#autumn"><div class="em">🍂</div><h3>Jesen</h3><p>septembar – novembar<br>Beli luk, crni luk, spanać, bob…</p></a>
+    <a class="card winter" href="#winter"><div class="em">❄️</div><h3>Zima</h3><p>decembar – februar<br>Beli luk, čili, praziluk, rani grašak…</p></a>
+  </div>
+  <div class="tips">
+    <div class="tip"><h3>Upoznajte datum poslednjeg mraza</h3><p>Osetljive kulture poput paradajza, tikvica i pasulja treba iznositi napolje tek posle poslednjeg mraza u vašem kraju.</p></div>
+    <div class="tip"><h3>Sejte malo, a često</h3><p>Brze kulture poput rotkvica i salate najbolje je sejati na svake dve nedelje radi ravnomerne berbe.</p></div>
+    <div class="tip"><h3>Negujte zemljište</h3><p>Kompost i malč svake godine održavaju plodnost zemljišta, zadržavaju vlagu i smanjuju korov.</p></div>
+  </div>`;
+}
+
+function renderSeason(key) {
+  const s = SEASONS[key];
+  const items = VEGETABLES.filter(v => inSeason(v.sow, s).length);
+  return `<div class="banner ${s.css}"><h1>${s.emoji} ${s.name} – šta saditi</h1><p>${s.intro}</p>` +
+    `<p class="hint" style="color:#1b2a1d"><strong>Povrća: ${items.length}</strong> – može se sejati ili saditi u periodu: ${monthNames(s.months, s.months).join(", ")}.</p></div>` +
+    `<div class="veg-grid">` + items.map(v =>
+      `<div class="veg"><h3>${v.emoji} ${v.name}</h3><dl>` +
+      `<dt>Sadnja (${s.name.toLowerCase()})</dt><dd>${monthNames(inSeason(v.sow, s), s.months).map(m => `<span class="chip sow">${m}</span>`).join("")}</dd>` +
+      `<dt>Sve setve</dt><dd>${monthNames(v.sow, [1,2,3,4,5,6,7,8,9,10,11,12]).join(", ")}</dd>` +
+      `<dt>Berba</dt><dd>${monthNames(v.harvest).map(m => `<span class="chip harv">${m}</span>`).join("")}</dd></dl>` +
+      `<p class="note">${v.note}</p></div>`).join("") + `</div>`;
+}
+
+function renderCalendar() {
+  const keys = Object.keys(SEASONS);
+  const summary = keys.map(k => {
+    const s = SEASONS[k];
+    const names = VEGETABLES.filter(v => inSeason(v.sow, s).length).map(v => v.name);
+    return `<div class="box ${s.css}"><h3>${s.emoji} ${s.name}</h3><p><strong>Za sadnju (${names.length}):</strong> ${names.join(", ")}</p></div>`;
+  }).join("");
+  const seasonOf = m => keys.find(k => SEASONS[k].months.includes(m));
+  const head = `<tr><th class="name">Povrće</th>` + MONTHS.map((n, i) => `<th class="${SEASONS[seasonOf(i + 1)].css}">${n}</th>`).join("") + `</tr>`;
+  const rows = VEGETABLES.map(v => `<tr><td class="name">${v.emoji} ${v.name}</td>` +
+    MONTHS.map((_, i) => {
+      const m = i + 1, a = v.sow.includes(m), b = v.harvest.includes(m);
+      const cls = a && b ? "b" : a ? "s" : b ? "h" : "";
+      const tip = a && b ? "Setva i berba" : a ? "Setva / sadnja" : b ? "Berba" : "";
+      return `<td class="${cls}" title="${tip}"></td>`;
+    }).join("") + `</tr>`).join("");
+  return `<h1 class="page">📅 Kalendar sadnje</h1><p>Sve povrće na jednom mestu: kada ga sejati ili saditi i kada ga brati.</p>` +
+    `<div class="summary">${summary}</div>` +
+    `<div class="legend"><span class="l-sow">Setva / sadnja</span><span class="l-harv">Berba</span><span class="l-both">Setva i berba</span></div>` +
+    `<div class="table-wrap"><table class="cal"><thead>${head}</thead><tbody>${rows}</tbody></table></div>`;
+}
+
+function route() {
+  let page = location.hash.replace("#", "");
+  if (!PAGES.some(p => p[0] === page)) page = "home";
+  const label = PAGES.find(p => p[0] === page)[1].replace(/^\S+\s(?=\S)/, "");
+  document.getElementById("content").innerHTML =
+    page === "home" ? renderHome() : page === "calendar" ? renderCalendar() : renderSeason(page);
+  document.querySelectorAll("#menu a").forEach(a => a.classList.toggle("active", a.dataset.page === page));
+  document.title = (page === "home" ? "" : label + " – ") + SITE_NAME;
+  setMenuOpen(false);
+  window.scrollTo(0, 0);
+}
+
+buildShell();
+window.addEventListener("hashchange", route);
+route();
+</script>
+</body>
+</html>

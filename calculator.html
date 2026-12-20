@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calculator</title>
+<style>
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; min-height: 100vh; display: flex; align-items: center; justify-content: center;
+    background: #1e1f26; font-family: system-ui, Segoe UI, Roboto, sans-serif;
+  }
+  .calc {
+    width: 320px; padding: 16px; border-radius: 16px; background: #2b2d38;
+    box-shadow: 0 10px 30px rgba(0,0,0,.5);
+  }
+  .display {
+    background: #14151a; color: #fff; border-radius: 10px; padding: 12px 14px;
+    text-align: right; margin-bottom: 14px; min-height: 84px;
+    display: flex; flex-direction: column; justify-content: flex-end; overflow: hidden;
+  }
+  .expr { color: #8b8fa3; font-size: 16px; min-height: 22px; word-break: break-all; }
+  .value { font-size: 38px; font-weight: 600; word-break: break-all; }
+  .value.small { font-size: 26px; }
+  .keys { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+  button {
+    height: 56px; border: 0; border-radius: 10px; font-size: 20px; cursor: pointer;
+    background: #3a3d4d; color: #fff; transition: filter .1s, transform .05s;
+  }
+  button:hover { filter: brightness(1.2); }
+  button:active { transform: scale(.96); }
+  button.op { background: #f59e0b; }
+  button.fn { background: #55586b; }
+  button.eq { background: #10b981; }
+  button.wide { grid-column: span 2; }
+</style>
+</head>
+<body>
+<div class="calc">
+  <div class="display">
+    <div class="expr" id="expr"></div>
+    <div class="value" id="value">0</div>
+  </div>
+  <div class="keys">
+    <button class="fn" data-a="clear">AC</button>
+    <button class="fn" data-a="back">⌫</button>
+    <button class="fn" data-a="percent">%</button>
+    <button class="op" data-a="op" data-v="/">÷</button>
+
+    <button data-a="num" data-v="7">7</button>
+    <button data-a="num" data-v="8">8</button>
+    <button data-a="num" data-v="9">9</button>
+    <button class="op" data-a="op" data-v="*">×</button>
+
+    <button data-a="num" data-v="4">4</button>
+    <button data-a="num" data-v="5">5</button>
+    <button data-a="num" data-v="6">6</button>
+    <button class="op" data-a="op" data-v="-">−</button>
+
+    <button data-a="num" data-v="1">1</button>
+    <button data-a="num" data-v="2">2</button>
+    <button data-a="num" data-v="3">3</button>
+    <button class="op" data-a="op" data-v="+">+</button>
+
+    <button class="fn" data-a="sign">±</button>
+    <button data-a="num" data-v="0">0</button>
+    <button data-a="dot">.</button>
+    <button class="eq" data-a="eq">=</button>
+  </div>
+</div>
+
+<script>
+(function () {
+  const exprEl = document.getElementById('expr');
+  const valEl = document.getElementById('value');
+  const symbols = { '+': '+', '-': '−', '*': '×', '/': '÷' };
+
+  let current = '0';     // number being typed / shown
+  let prev = null;       // stored left operand (string)
+  let op = null;         // pending operator
+  let fresh = false;     // next digit starts a new number
+  let error = false;
+
+  function compute(a, o, b) {
+    a = parseFloat(a); b = parseFloat(b);
+    switch (o) {
+      case '+': return a + b;
+      case '-': return a - b;
+      case '*': return a * b;
+      case '/': return b === 0 ? NaN : a / b;
+    }
+    return b;
+  }
+
+  function fmt(n) {
+    if (!isFinite(n)) return 'Error';
+    // trim floating point noise
+    let s = String(parseFloat(n.toPrecision(12)));
+    return s;
+  }
+
+  function update() {
+    valEl.textContent = current;
+    valEl.classList.toggle('small', current.length > 11);
+    exprEl.textContent = op ? fmtDisp(prev) + ' ' + symbols[op] : '';
+  }
+  function fmtDisp(s) { return s; }
+
+  function reset() { current = '0'; prev = null; op = null; fresh = false; error = false; }
+
+  function num(d) {
+    if (error) reset();
+    if (fresh) { current = '0'; fresh = false; }
+    if (current.replace(/[-.]/g, '').length >= 15) return;
+    current = current === '0' ? d : current === '-0' ? '-' + d : current + d;
+  }
+
+  function dot() {
+    if (error) reset();
+    if (fresh) { current = '0'; fresh = false; }
+    if (!current.includes('.')) current += '.';
+  }
+
+  function setOp(o) {
+    if (error) return;
+    if (op && !fresh) {
+      const r = fmt(compute(prev, op, current));
+      if (r === 'Error') { current = r; error = true; op = null; prev = null; return; }
+      prev = r; current = r;
+    } else if (!op) {
+      prev = current;
+    }
+    op = o; fresh = true;
+  }
+
+  function equals() {
+    if (error || !op) return;
+    const r = fmt(compute(prev, op, current));
+    if (r === 'Error') { error = true; op = null; prev = null; current = r; return; }
+    exprEl.textContent = prev + ' ' + symbols[op] + ' ' + current + ' =';
+    current = r; op = null; prev = null; fresh = true;
+    valEl.textContent = current;
+    valEl.classList.toggle('small', current.length > 11);
+    skipExpr = true;
+  }
+  let skipExpr = false;
+
+  function back() {
+    if (error) { reset(); return; }
+    if (fresh) return;
+    current = current.length > 1 && !(current.length === 2 && current[0] === '-')
+      ? current.slice(0, -1) : '0';
+  }
+
+  function sign() {
+    if (error || current === '0') return;
+    current = current[0] === '-' ? current.slice(1) : '-' + current;
+    fresh = false;
+  }
+
+  function percent() {
+    if (error) return;
+    let v = parseFloat(current);
+    if (op && (op === '+' || op === '-')) v = parseFloat(prev) * v / 100;
+    else v = v / 100;
+    current = fmt(v);
+    fresh = false;
+  }
+
+  function handle(a, v) {
+    switch (a) {
+      case 'num': num(v); break;
+      case 'dot': dot(); break;
+      case 'op': setOp(v); break;
+      case 'eq': equals(); break;
+      case 'clear': reset(); break;
+      case 'back': back(); break;
+      case 'sign': sign(); break;
+      case 'percent': percent(); break;
+    }
+    if (skipExpr) { skipExpr = false; return; }
+    update();
+  }
+
+  document.querySelector('.keys').addEventListener('click', e => {
+    const b = e.target.closest('button');
+    if (b) handle(b.dataset.a, b.dataset.v);
+  });
+
+  document.addEventListener('keydown', e => {
+    const k = e.key;
+    if (/^[0-9]$/.test(k)) handle('num', k);
+    else if (k === '.' || k === ',') handle('dot');
+    else if ('+-*/'.includes(k)) { e.preventDefault(); handle('op', k); }
+    else if (k === 'Enter' || k === '=') { e.preventDefault(); handle('eq'); }
+    else if (k === 'Backspace') handle('back');
+    else if (k === 'Escape' || k === 'Delete') handle('clear');
+    else if (k === '%') handle('percent');
+  });
+
+  update();
+})();
+</script>
+</body>
+</html>

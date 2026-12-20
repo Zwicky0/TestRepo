@@ -1,0 +1,24 @@
+please create for me a full homepage with a navigation for the gardening, which devides the vetegable for all four seasons (spring, summer, autumn and winter) when I can plant it to which time. Summarize me that also on a separate page, called "calendar" into the Navigation
+
+please replace the title of the Homepage from "Green Thumb Garden" to "Alma's & Michael's Garden Planting Plan"
+
+please Combine all available Navigation Points (Home, Spring, Summer, Autumn, Winter and Calendar) into a burger menu on the top Right Corner.
+
+Please copy and paste me the whole Homepage in language serbia and save it separately into the Directory "garden-serbia" on same Folder Level as the Folder "garden" exists
+
+please fix the css file, it seems, that something went wrong
+
+please replace me the title of the serbia Homepage from "Almin i Michaelov plan sadnje u bašti" to "Ibrima's plan sadnje u bašti"
+
+please Export me the whole serbia Homepage to one dist html file
+
+please do the same for the Folder "garden" and Export me also the whole Homepage to one dist html file
+
+please translate me the whole Homepage in Folder "garden" to german and update also the one html file within the dist Folder
+
+
+
+
+
+
+please create me a new Homepage About the most famous serbia singer Artists. Start in year 1940 until today and split it separately to decades. List it with an Image of the Artist and also a link to the official YouTube Videos.

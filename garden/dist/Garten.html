@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Almas &amp; Michaels Gartenplan</title>
+<style>
+:root {
+  --green: #2f7d3b; --dark: #1d4d26; --light: #eef6ec; --sow: #4caf50; --harv: #f59e0b;
+  --spring: #7cc576; --summer: #f4c542; --autumn: #d9822b; --winter: #6fa8dc;
+}
+* { box-sizing: border-box; }
+body { margin: 0; font-family: system-ui, "Segoe UI", Roboto, sans-serif; color: #26332a; background: #fafdf8; line-height: 1.55; }
+header.site { background: var(--dark); color: #fff; position: sticky; top: 0; z-index: 10; box-shadow: 0 2px 8px rgba(0,0,0,.25); }
+header.site .inner { max-width: 1100px; margin: auto; display: flex; flex-wrap: nowrap; align-items: center; justify-content: space-between; padding: 0 20px; position: relative; gap: 16px; }
+.logo { font-size: 1.3rem; font-weight: 700; padding: 14px 0; color: #fff; text-decoration: none; line-height: 1.25; }
+.burger { background: none; border: 0; cursor: pointer; padding: 10px; margin-left: auto; flex: none; display: flex; flex-direction: column; gap: 5px; border-radius: 8px; }
+.burger:hover { background: rgba(255,255,255,.12); }
+.burger span { display: block; width: 26px; height: 3px; background: #fff; border-radius: 2px; transition: transform .2s, opacity .2s; }
+.burger.open span:nth-child(1) { transform: translateY(8px) rotate(45deg); }
+.burger.open span:nth-child(2) { opacity: 0; }
+.burger.open span:nth-child(3) { transform: translateY(-8px) rotate(-45deg); }
+nav { display: none; position: absolute; top: 100%; right: 20px; min-width: 200px; background: var(--dark); border-radius: 0 0 12px 12px; box-shadow: 0 8px 20px rgba(0,0,0,.35); overflow: hidden; }
+nav.open { display: block; }
+nav a { color: #dcefd9; text-decoration: none; padding: 14px 20px; display: block; font-weight: 500; border-left: 4px solid transparent; }
+nav a:hover { background: rgba(255,255,255,.1); }
+nav a.active { color: #fff; border-left-color: #8fd47f; background: rgba(255,255,255,.08); }
+main { max-width: 1100px; margin: auto; padding: 30px 20px 50px; }
+.hero { background: linear-gradient(135deg, #2f7d3b, #8fd47f); color: #fff; border-radius: 16px; padding: 60px 30px; text-align: center; margin-bottom: 36px; }
+.hero h1 { margin: 0 0 10px; font-size: 2.6rem; }
+.hero p { max-width: 640px; margin: 0 auto 22px; font-size: 1.1rem; }
+.btn { display: inline-block; background: #fff; color: var(--dark); padding: 10px 22px; border-radius: 30px; text-decoration: none; font-weight: 600; }
+.btn:hover { background: #e4f3df; }
+h1.page { margin-top: 0; }
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 20px; }
+.card { border-radius: 14px; padding: 24px; color: #1b2a1d; text-decoration: none; box-shadow: 0 3px 10px rgba(0,0,0,.12); transition: transform .15s; }
+.card:hover { transform: translateY(-4px); }
+.card .em { font-size: 2.4rem; }
+.card h3 { margin: 6px 0; }
+.card p { margin: 0; font-size: .95rem; }
+.spring { background: var(--spring); } .summer { background: var(--summer); }
+.autumn { background: var(--autumn); } .winter { background: var(--winter); }
+.tips { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px; margin-top: 36px; }
+.tip { background: var(--light); border-left: 5px solid var(--green); padding: 16px 20px; border-radius: 8px; }
+.tip h3 { margin: 0 0 6px; color: var(--dark); }
+.banner { border-radius: 14px; padding: 26px; margin-bottom: 26px; color: #1b2a1d; }
+.banner h1 { margin: 0 0 6px; }
+.banner p { margin: 0; }
+.veg-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 18px; }
+.veg { background: #fff; border: 1px solid #dbe8d8; border-radius: 12px; padding: 18px; box-shadow: 0 2px 6px rgba(0,0,0,.05); }
+.veg h3 { margin: 0 0 8px; }
+.veg dl { margin: 0; display: grid; grid-template-columns: auto 1fr; gap: 4px 10px; font-size: .93rem; }
+.veg dt { font-weight: 600; color: var(--dark); }
+.veg dd { margin: 0; }
+.veg .note { margin: 10px 0 0; font-size: .88rem; color: #55655a; }
+.chip { display: inline-block; border-radius: 20px; padding: 1px 9px; font-size: .78rem; margin: 1px 2px 1px 0; }
+.chip.sow { background: #d8f0d4; color: #1d5a24; }
+.chip.harv { background: #fde8bd; color: #8a5300; }
+.legend { display: flex; flex-wrap: wrap; gap: 18px; margin: 14px 0 20px; font-size: .92rem; }
+.legend span::before { content: ""; display: inline-block; width: 16px; height: 16px; border-radius: 4px; vertical-align: -3px; margin-right: 6px; }
+.legend .l-sow::before { background: var(--sow); } .legend .l-harv::before { background: var(--harv); }
+.legend .l-both::before { background: linear-gradient(135deg, var(--sow) 50%, var(--harv) 50%); }
+.table-wrap { overflow-x: auto; border-radius: 12px; border: 1px solid #dbe8d8; background: #fff; }
+table.cal { border-collapse: collapse; width: 100%; min-width: 820px; font-size: .88rem; }
+table.cal th, table.cal td { padding: 6px 4px; text-align: center; border: 1px solid #e8f0e6; }
+table.cal th.name, table.cal td.name { text-align: left; padding-left: 12px; white-space: nowrap; font-weight: 500; position: sticky; left: 0; background: #fff; }
+table.cal thead th { color: #1b2a1d; }
+table.cal thead th.spring { background: var(--spring); } table.cal thead th.summer { background: var(--summer); }
+table.cal thead th.autumn { background: var(--autumn); } table.cal thead th.winter { background: var(--winter); }
+td.s { background: var(--sow); } td.h { background: var(--harv); }
+td.b { background: linear-gradient(135deg, var(--sow) 50%, var(--harv) 50%); }
+.summary { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 16px; margin-bottom: 28px; }
+.summary .box { border-radius: 12px; padding: 16px 18px; color: #1b2a1d; }
+.summary h3 { margin: 0 0 6px; }
+.summary p { margin: 0; font-size: .9rem; }
+footer { text-align: center; padding: 24px; color: #5d6d61; font-size: .9rem; background: var(--light); }
+.hint { font-size: .9rem; color: #55655a; }
+</style>
+</head>
+<body>
+<header class="site" id="site-header"></header>
+<main id="content"></main>
+<footer id="site-footer"></footer>
+
+<script>
+const SITE_NAME = "Almas & Michaels Gartenplan";
+const SITE_HTML = "Almas &amp; Michaels Gartenplan";
+const MONTHS = ["Jan", "Feb", "Mär", "Apr", "Mai", "Jun", "Jul", "Aug", "Sep", "Okt", "Nov", "Dez"];
+
+const SEASONS = {
+  spring: { name: "Frühling", emoji: "🌱", months: [3, 4, 5], css: "spring", intro: "Der Garten erwacht. Kälteverträgliche Kulturen im Freien aussäen und Wärmeliebende drinnen vorziehen." },
+  summer: { name: "Sommer", emoji: "☀️", months: [6, 7, 8], css: "summer", intro: "Hauptwachstumszeit. Schnell wachsende Kulturen säen, empfindliches Gemüse auspflanzen und den Herbst vorbereiten." },
+  autumn: { name: "Herbst", emoji: "🍂", months: [9, 10, 11], css: "autumn", intro: "Winterharte Kulturen zum Überwintern säen und Knoblauch und Zwiebeln für das nächste Jahr pflanzen." },
+  winter: { name: "Winter", emoji: "❄️", months: [12, 1, 2], css: "winter", intro: "Vor allem Planungszeit. Kulturen mit langer Wachstumszeit drinnen vorziehen und Knoblauch sowie Dicke Bohnen pflanzen." }
+};
+
+const VEGETABLES = [
+  { name: "Erbsen", emoji: "🫛", sow: [2, 3, 4, 5, 6], harvest: [6, 7, 8, 9], note: "Direkt ins Freie säen; Rankhilfe geben. Frühe Aussaaten sind ab Februar möglich." },
+  { name: "Dicke Bohnen", emoji: "🫘", sow: [2, 3, 4, 10, 11], harvest: [5, 6, 7], note: "Winterhart. Herbstaussaaten überwintern und liefern eine frühe Ernte." },
+  { name: "Stangen-/Buschbohnen", emoji: "🫘", sow: [5, 6, 7], harvest: [7, 8, 9, 10], note: "Frostempfindlich. Erst nach dem letzten Frost ins Freie säen." },
+  { name: "Karotten", emoji: "🥕", sow: [3, 4, 5, 6, 7], harvest: [6, 7, 8, 9, 10, 11], note: "In lockeren, steinfreien Boden säen; Sämlinge vereinzeln." },
+  { name: "Rote Bete", emoji: "🟣", sow: [4, 5, 6, 7], harvest: [7, 8, 9, 10], note: "Samen über Nacht einweichen für schnellere Keimung." },
+  { name: "Radieschen", emoji: "🌶️", sow: [3, 4, 5, 6, 7, 8, 9], harvest: [4, 5, 6, 7, 8, 9, 10], note: "Erntereif in 4–6 Wochen; alle zwei Wochen nachsäen." },
+  { name: "Kartoffeln", emoji: "🥔", sow: [3, 4, 5], harvest: [6, 7, 8, 9], note: "Vorgekeimte Saatkartoffeln pflanzen; Triebe als Frostschutz anhäufeln." },
+  { name: "Salat", emoji: "🥬", sow: [3, 4, 5, 6, 7, 8, 9], harvest: [5, 6, 7, 8, 9, 10, 11], note: "In kleinen Portionen säen. Im Hochsommer beschatten, damit er nicht schießt." },
+  { name: "Spinat", emoji: "🍃", sow: [3, 4, 8, 9, 10], harvest: [5, 6, 10, 11, 12, 1], note: "Bevorzugt kühles Wetter; schießt bei Sommerhitze." },
+  { name: "Grünkohl", emoji: "🥬", sow: [4, 5, 6], harvest: [9, 10, 11, 12, 1, 2], note: "Sehr winterhart; der Geschmack verbessert sich nach Frost." },
+  { name: "Kohl", emoji: "🥬", sow: [3, 4, 5, 6, 7], harvest: [7, 8, 9, 10, 11, 12], note: "In Anzuchtschalen vorziehen, nach 5–6 Wochen auspflanzen." },
+  { name: "Brokkoli", emoji: "🥦", sow: [3, 4, 5, 6], harvest: [6, 7, 8, 9, 10], note: "Braucht festen, nährstoffreichen Boden und gleichmäßige Wasserversorgung." },
+  { name: "Blumenkohl", emoji: "🥦", sow: [3, 4, 5], harvest: [7, 8, 9, 10, 11], note: "Empfindlich gegen Trockenheit und Hitzestress." },
+  { name: "Tomaten", emoji: "🍅", sow: [2, 3, 4, 5], harvest: [7, 8, 9, 10], note: "Februar–April drinnen säen; nach dem letzten Frost im Mai auspflanzen." },
+  { name: "Paprika & Chili", emoji: "🫑", sow: [1, 2, 3], harvest: [7, 8, 9, 10], note: "Brauchen eine lange Saison: früh im Jahr im Warmen vorziehen." },
+  { name: "Gurken", emoji: "🥒", sow: [4, 5, 6], harvest: [7, 8, 9], note: "Im April drinnen säen, ab Ende Mai im Freien." },
+  { name: "Zucchini", emoji: "🥒", sow: [4, 5, 6], harvest: [7, 8, 9, 10], note: "Frostempfindlich, sehr ertragreich. Oft ernten." },
+  { name: "Kürbis", emoji: "🎃", sow: [4, 5, 6], harvest: [9, 10], note: "Nach dem Frost auspflanzen; braucht viel Platz und reichlich Nährstoffe." },
+  { name: "Zuckermais", emoji: "🌽", sow: [4, 5, 6], harvest: [8, 9, 10], note: "In Blöcken (nicht in Reihen) pflanzen für gute Bestäubung." },
+  { name: "Zwiebeln", emoji: "🧅", sow: [1, 2, 3, 4, 9, 10], harvest: [7, 8, 9], note: "Samen im Jan–Feb drinnen, Steckzwiebeln im Frühling oder überwinternde Steckzwiebeln im Herbst." },
+  { name: "Knoblauch", emoji: "🧄", sow: [10, 11, 12, 1, 2], harvest: [6, 7, 8], note: "Zehen im Herbst pflanzen für die größten Knollen; braucht eine Kälteperiode." },
+  { name: "Lauch", emoji: "🌿", sow: [2, 3, 4, 5], harvest: [9, 10, 11, 12, 1, 2, 3], note: "In Saatbeet oder Schalen säen und im Sommer umpflanzen." },
+  { name: "Knollensellerie", emoji: "🟤", sow: [2, 3], harvest: [10, 11, 12], note: "Wächst langsam; im Februar drinnen vorziehen." },
+  { name: "Speiserüben", emoji: "⚪", sow: [3, 4, 7, 8, 9], harvest: [5, 6, 10, 11, 12], note: "Schnelle Kultur für Frühling und Herbst." },
+  { name: "Pastinaken", emoji: "🥕", sow: [3, 4, 5], harvest: [10, 11, 12, 1, 2], note: "Frisches Saatgut verwenden; keimt langsam." },
+  { name: "Mangold", emoji: "🌱", sow: [4, 5, 6, 7], harvest: [6, 7, 8, 9, 10, 11], note: "Robust und ertragreich. Äußere Blätter ernten." },
+  { name: "Wintersalat & Feldsalat", emoji: "🥗", sow: [8, 9, 10], harvest: [10, 11, 12, 1, 2, 3], note: "Feldsalat und Winterkopfsalat vertragen Kälte; mit Vlies schützen." }
+];
+
+function inSeason(list, season) { return list.filter(m => season.months.includes(m)); }
+function monthNames(list, order) {
+  const sorted = order ? order.filter(m => list.includes(m)) : [...list].sort((a, b) => a - b);
+  return sorted.map(m => MONTHS[m - 1]);
+}
+
+const PAGES = [
+  ["home", "Startseite"], ["spring", "🌱 Frühling"], ["summer", "☀️ Sommer"],
+  ["autumn", "🍂 Herbst"], ["winter", "❄️ Winter"], ["calendar", "📅 Kalender"]
+];
+
+function buildShell() {
+  document.getElementById("site-header").innerHTML =
+    `<div class="inner"><a class="logo" href="#home">🥕 ${SITE_HTML}</a>` +
+    `<button class="burger" id="burger" aria-label="Menü" aria-expanded="false" aria-controls="menu"><span></span><span></span><span></span></button>` +
+    `<nav id="menu">` + PAGES.map(p => `<a href="#${p[0]}" data-page="${p[0]}">${p[1]}</a>`).join("") + `</nav></div>`;
+  const burger = document.getElementById("burger"), menu = document.getElementById("menu");
+  window.setMenuOpen = open => { menu.classList.toggle("open", open); burger.classList.toggle("open", open); burger.setAttribute("aria-expanded", open); };
+  burger.addEventListener("click", e => { e.stopPropagation(); setMenuOpen(!menu.classList.contains("open")); });
+  document.addEventListener("click", e => { if (!menu.contains(e.target)) setMenuOpen(false); });
+  document.addEventListener("keydown", e => { if (e.key === "Escape") setMenuOpen(false); });
+  document.getElementById("site-footer").textContent = "© " + SITE_NAME + " – Zeitangaben gelten als Richtwert für gemäßigtes Klima; passe sie an deine örtlichen Frosttermine an.";
+}
+
+function renderHome() {
+  return `<section class="hero">
+    <h1>🥕 Baue dein eigenes Gemüse an</h1>
+    <p>Erfahre, was du in jeder Jahreszeit säen und pflanzen kannst, und sieh das ganze Gartenjahr auf einen Blick.</p>
+    <a class="btn" href="#calendar">Zum Kalender</a>
+  </section>
+  <h2>Wähle eine Jahreszeit</h2>
+  <div class="cards">
+    <a class="card spring" href="#spring"><div class="em">🌱</div><h3>Frühling</h3><p>März – Mai<br>Erbsen, Karotten, Kartoffeln, Salat…</p></a>
+    <a class="card summer" href="#summer"><div class="em">☀️</div><h3>Sommer</h3><p>Juni – August<br>Bohnen, Rote Bete, Grünkohl, Mangold…</p></a>
+    <a class="card autumn" href="#autumn"><div class="em">🍂</div><h3>Herbst</h3><p>September – November<br>Knoblauch, Zwiebeln, Spinat, Dicke Bohnen…</p></a>
+    <a class="card winter" href="#winter"><div class="em">❄️</div><h3>Winter</h3><p>Dezember – Februar<br>Knoblauch, Chili, Lauch, frühe Erbsen…</p></a>
+  </div>
+  <div class="tips">
+    <div class="tip"><h3>Kenne deinen letzten Frost</h3><p>Empfindliche Kulturen wie Tomaten, Zucchini und Bohnen sollten erst nach dem letzten Frost in deiner Region ins Freie.</p></div>
+    <div class="tip"><h3>Wenig und oft säen</h3><p>Schnelle Kulturen wie Radieschen und Salat sät man am besten alle zwei Wochen für eine gleichmäßige Ernte.</p></div>
+    <div class="tip"><h3>Füttere den Boden</h3><p>Kompost und Mulch jedes Jahr halten den Boden fruchtbar, speichern Feuchtigkeit und unterdrücken Unkraut.</p></div>
+  </div>`;
+}
+
+function renderSeason(key) {
+  const s = SEASONS[key];
+  const items = VEGETABLES.filter(v => inSeason(v.sow, s).length);
+  return `<div class="banner ${s.css}"><h1>${s.emoji} ${s.name} – was jetzt zu pflanzen ist</h1><p>${s.intro}</p>` +
+    `<p class="hint" style="color:#1b2a1d"><strong>${items.length} Gemüsesorten</strong> können gesät oder gepflanzt werden: ${monthNames(s.months, s.months).join(", ")}.</p></div>` +
+    `<div class="veg-grid">` + items.map(v =>
+      `<div class="veg"><h3>${v.emoji} ${v.name}</h3><dl>` +
+      `<dt>Pflanzzeit (${s.name})</dt><dd>${monthNames(inSeason(v.sow, s), s.months).map(m => `<span class="chip sow">${m}</span>`).join("")}</dd>` +
+      `<dt>Gesamte Aussaat</dt><dd>${monthNames(v.sow, [1,2,3,4,5,6,7,8,9,10,11,12]).join(", ")}</dd>` +
+      `<dt>Ernte</dt><dd>${monthNames(v.harvest).map(m => `<span class="chip harv">${m}</span>`).join("")}</dd></dl>` +
+      `<p class="note">${v.note}</p></div>`).join("") + `</div>`;
+}
+
+function renderCalendar() {
+  const keys = Object.keys(SEASONS);
+  const summary = keys.map(k => {
+    const s = SEASONS[k];
+    const names = VEGETABLES.filter(v => inSeason(v.sow, s).length).map(v => v.name);
+    return `<div class="box ${s.css}"><h3>${s.emoji} ${s.name}</h3><p><strong>${names.length} zu pflanzen:</strong> ${names.join(", ")}</p></div>`;
+  }).join("");
+  const seasonOf = m => keys.find(k => SEASONS[k].months.includes(m));
+  const head = `<tr><th class="name">Gemüse</th>` + MONTHS.map((n, i) => `<th class="${SEASONS[seasonOf(i + 1)].css}">${n}</th>`).join("") + `</tr>`;
+  const rows = VEGETABLES.map(v => `<tr><td class="name">${v.emoji} ${v.name}</td>` +
+    MONTHS.map((_, i) => {
+      const m = i + 1, a = v.sow.includes(m), b = v.harvest.includes(m);
+      const cls = a && b ? "b" : a ? "s" : b ? "h" : "";
+      const tip = a && b ? "Aussaat & Ernte" : a ? "Säen / Pflanzen" : b ? "Ernte" : "";
+      return `<td class="${cls}" title="${tip}"></td>`;
+    }).join("") + `</tr>`).join("");
+  return `<h1 class="page">📅 Pflanzkalender</h1><p>Alle Gemüsesorten auf einen Blick: wann man sie sät oder pflanzt und wann man erntet.</p>` +
+    `<div class="summary">${summary}</div>` +
+    `<div class="legend"><span class="l-sow">Säen / Pflanzen</span><span class="l-harv">Ernte</span><span class="l-both">Aussaat &amp; Ernte</span></div>` +
+    `<div class="table-wrap"><table class="cal"><thead>${head}</thead><tbody>${rows}</tbody></table></div>`;
+}
+
+function route() {
+  let page = location.hash.replace("#", "");
+  if (!PAGES.some(p => p[0] === page)) page = "home";
+  const label = PAGES.find(p => p[0] === page)[1].replace(/^\S+\s(?=\S)/, "");
+  document.getElementById("content").innerHTML =
+    page === "home" ? renderHome() : page === "calendar" ? renderCalendar() : renderSeason(page);
+  document.querySelectorAll("#menu a").forEach(a => a.classList.toggle("active", a.dataset.page === page));
+  document.title = (page === "home" ? "" : label + " – ") + SITE_NAME;
+  setMenuOpen(false);
+  window.scrollTo(0, 0);
+}
+
+buildShell();
+window.addEventListener("hashchange", route);
+route();
+</script>
+</body>
+</html>
